@@ -1,0 +1,60 @@
+# .gitignore - CUSCUSDC Survival Minecraft Server
+# Não faça commits automáticos. Adicione arquivos manualmente se desejar.
+
+# Logs do servidor
+logs/
+*.log
+
+# Backup automático
+backups/
+
+# World data (gerado pelo servidor)
+world/
+!world/.gitkeep
+
+# Dados do LuckPerms (H2 storage)
+config/luckperms/storage/
+
+# Banco de dados do AuthCore
+config/authcore/database/
+config/authcore/authCore-db.sqlite
+
+# Chave de atestação do AuthCore (sensível)
+config/authcore/attestation.key
+
+# Playit.gg (agente e configuração com token de sessão)
+playit/playit
+playit/playit.yml
+playit/playit.pid
+
+# Arquivos de PID e sessão
+server.pid
+*.pid
+session.lock
+
+# Minecraft server gerado
+libraries/
+versions/
+server.jar
+fabric-server-launch.jar
+
+# Mods do usuário (coloque seus próprios mods aqui)
+# mods/*.jar  <-- descomente se quiser versionar os mods
+# Arquivos grandes (excedem limites do GitHub)
+mods/*.zip
+mods/*.jar.disabled
+
+# Arquivos individuais grandes acima de 50 MB
+!minecraft-server/mods/*.jar
+
+# Configurações que podem conter dados sensíveis
+config/authcore/messages.conf
+
+# IDE e sistema
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Git
+.git/

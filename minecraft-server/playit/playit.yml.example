@@ -1,0 +1,17 @@
+# Exemplo de configuração do Playit.gg
+# Este arquivo é gerado automaticamente pelo agente playit após o primeiro login
+# Não edite manualmente a menos que saiba o que está fazendo
+
+# Exemplo de estrutura (gerado pelo agente):
+# tunnels:
+#   - name: minecraft
+#     type: tcp
+#     local: 127.0.0.1:25565
+#     backend:
+#       - address: 127.0.0.1:25565
+
+# Para usar o Playit.gg:
+# 1. Baixe o agente em https://playit.gg/download/linux
+# 2. Coloque em minecraft-server/playit/playit
+# 3. Execute ./start.sh
+# 4. O agente solicitará login e exibirá o endereço público

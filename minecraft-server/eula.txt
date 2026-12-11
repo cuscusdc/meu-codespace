@@ -1,0 +1,3 @@
+# By changing the setting below to TRUE, you indicate your agreement to our EULA (https://account.mojang.com/documents/minecraft_eula).
+# Esta configuração deve ser alterada para TRUE pelo proprietário do servidor.
+eula=false
