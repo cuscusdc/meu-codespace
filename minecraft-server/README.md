@@ -8,7 +8,7 @@ Servidor Minecraft Java Edition 1.20.1 com Fabric Loader, configurado para survi
 |-------------|-------|
 | Versão | Minecraft 1.20.1 |
 | Loader | Fabric Loader 0.20.1 |
-| Java | 17 (necessário Java 21 para alguns mods) |
+| Java | 21 (Amazon Corretto) |
 | Dificuldade | Hard |
 | Jogadores máximos | 10 |
 | PvP | Liberado em todo o mapa |
@@ -346,26 +346,23 @@ Mensagens de boas-vindas e avisos administrativos são configuradas em:
 
 ## ⚡ Desempenho
 
-### Parâmetros JVM (Java 17/21)
+### Parâmetros JVM (Java 21, Generational ZGC)
 
 ```bash
 -Xms2G -Xmx4G
--XX:+UseG1GC
--XX:+ParallelRefProcEnabled
--XX:MaxGCPauseMillis=200
+-XX:+UseZGC
+-XX:+ZGenerational
 -XX:+UnlockExperimentalVMOptions
 -XX:+DisableExplicitGC
--XX:+AlwaysTenure
--XX:TargetSurvivorRatio=90
--XX:MaxTenuringThreshold=15
--XX:G1MixedGCCountTarget=8
--XX:G1MixedGCLiveThresholdPercent=90
--XX:G1RSetUpdatingPauseTimePercent=5
--XX:SurvivorRatio=32
 -XX:+PerfDisableSharedMem
--XX:MaxMetaspaceSize=256M
--XX:+UseStringDeduplication
+-XX:MaxMetaspaceSize=2G
 ```
+
+Alocação dinâmica em `start.sh`/`recovery.sh`:
+- >14 GB RAM: `-Xms2G -Xmx4G`
+- >7 GB RAM: `-Xms1536M -Xmx3G`
+- demais: `-Xms1G -Xmx2G`
+
 
 ### Distâncias
 

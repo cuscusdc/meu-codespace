@@ -1,2 +1,5 @@
 # meu-codespace
-Codespace criado via Kilo
+
+Repositório do servidor Minecraft Fabric CUSCUSDC Survival rodando em GitHub Codespaces.
+
+Veja `minecraft-server/README.md` para detalhes de operação.
