@@ -1,386 +1,171 @@
-# CUSCUSDC Survival - Servidor Minecraft Fabric
+# CUSCUSDC Survival
 
-Servidor Minecraft Java Edition 1.20.1 com Fabric Loader, configurado para survival multiplayer da comunidade das lives.
+Servidor de Minecraft Java Edition para a comunidade das lives, com foco em survival multiplayer, desempenho e administração simplificada.
 
-## 📋 Visão Geral
+![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-4C8C40?style=flat-square) ![Fabric](https://img.shields.io/badge/Loader-Fabric-DBD0B4?style=flat-square) ![Java](https://img.shields.io/badge/Java-21-E76F00?style=flat-square) ![GC](https://img.shields.io/badge/GC-Generational%20ZGC-52525B?style=flat-square)
+
+## Configurações
 
 | Configuração | Valor |
-|-------------|-------|
-| Versão | Minecraft 1.20.1 |
-| Loader | Fabric Loader 0.20.1 |
-| Java | 21 (Amazon Corretto) |
+| --- | --- |
+| Fabric Loader | 0.20.1 |
 | Dificuldade | Hard |
-| Jogadores máximos | 10 |
-| PvP | Liberado em todo o mapa |
-| Claims/Proteção | Nenhum |
-| Economia | Nenhuma |
-| KeepInventory | Desativado (mod de lápides recomendado) |
-| Nether/End | Habilitados |
+| Jogadores | Até 10 |
+| PvP | Liberado |
+| KeepInventory | Desativado |
+| Claims, economia e proteção de spawn | Desativados |
+| Nether e End | Habilitados |
 | Expulsão por inatividade | Desativada |
-| Spawn | Natural, sem proteção |
-| RCON | Desativado |
-| Whitelist | Desativada |
+| Whitelist e RCON | Desativados |
+| Distância de renderização | 8 chunks |
+| Distância de simulação | 5 chunks |
 
-## 📁 Estrutura de Pastas
+## Instalação
 
-```
-minecraft-server/
-├── start.sh              # Inicia o servidor
-├── stop.sh               # Para o servidor graciosamente
-├── restart.sh            # Reinicia o servidor
-├── status.sh             # Verifica se o servidor está rodando
-├── console.sh            # Acompanha os logs em tempo real
-├── backup.sh             # Cria backup manual
-├── restore.sh            # Restaura backup
-├── update.sh             # Informações de atualização
-├── backup-watcher.sh     # Backup automático a cada hora
-├── server.properties     # Configurações do servidor
-├── eula.txt              # Aceitação do EULA (deve ser true)
-├── .gitignore            # Arquivos ignorados pelo git
-├── mods/                 # Coloque seus mods aqui
-├── config/               # Configurações dos mods
-├── world/                # Mundo do servidor
-├── backups/              # Backups automáticos
-└── logs/                 # Logs do servidor
-```
+Requisitos: Linux, Java 21 (Amazon Corretto) e os arquivos do servidor.
 
-## 🚀 Início Rápido
-
-1. **Aceite o EULA**: Edite `eula.txt` e altere `eula=false` para `eula=true`
-2. **Instale seus mods**: Coloque seus arquivos `.jar` na pasta `mods/`
-3. **Inicie o servidor**: `./start.sh`
-4. **Acompanhe o console**: `./console.sh`
-5. **Pare o servidor**: `./stop.sh`
-
-## ⚙️ Scripts de Administração
-
-| Script | Descrição |
-|--------|-----------|
-| `./start.sh` | Inicia o servidor em segundo plano com memória otimizada |
-| `./stop.sh` | Para o servidor graciosamente (envia comando `stop`) |
-| `./restart.sh` | Para e inicia o servidor novamente |
-| `./status.sh` | Verifica se o servidor está rodando e mostra uso de recursos |
-| `./console.sh` | Exibe logs em tempo real (Ctrl+C para sair, servidor continua) |
-| `./backup.sh` | Cria backup do mundo, configs e mods |
-| `./restore.sh <arquivo>` | Restaura um backup (use `list` para ver disponíveis) |
-| `./update.sh` | Exibe informações sobre atualização de mods |
-
-## 🔐 Autenticação
-
-O servidor **não utiliza** mod de autenticação/login próprio: a autenticação é feita online pela Mojang (`online-mode=true` em `server.properties`), sem `/register` ou `/login`.
-
-> ⚠️ O mod **AuthCore foi removido intencionalmente**. Não reinstale `mods/authcore.jar` nem recrie `config/authcore/` — os scripts `start.sh`, `recovery.sh` e `update.sh` removem esse jar automaticamente se ele reaparecer.
-
-## 👥 Cargos e Permissões (LuckPerms)
-
-O servidor usa **LuckPerms 5.4.102** para gerenciamento de cargos.
-
-### Cargos Configurados
-
-| Cargo | Cor | Prefixo | Permissões |
-|-------|-----|---------|------------|
-| Jogador | Cinza (§7) | `[Jogador]` | Padrão, sem permissões de admin |
-| Moderador | Azul (§9) | `[Moderador]` | Comandos de moderação |
-| Administrador | Dourado (§6) | `[Administrador]` | Acesso completo (inclui op) |
-
-### Herança de Permissões
-
-```
-administrador → moderador → jogador (padrão)
-```
-
-### Comandos LuckPerms (use no console do servidor)
+A partir da raiz do repositório:
 
 ```bash
-# Criar cargos
-lp creategroup jogador
-lp creategroup moderador
-lp creategroup administrador
+cd minecraft-server
+```
 
-# Definir herança
-lp group jogador parent set default
-lp group moderador parent add jogador
-lp group administrador parent add moderador
+Leia e aceite o [EULA do Minecraft](https://www.minecraft.net/eula), definindo `eula=true` em `eula.txt`. Caso necessário, adicione mods compatíveis com Fabric 1.20.1 à pasta `mods/`.
 
-# Definir prefixos com cores
-lp group jogador meta setprefixowner &7[Jogador]
-lp group moderador meta setprefixowner &9[Moderador]
-lp group administrador meta setprefixowner &6[Administrador]
+```bash
+./start.sh
+```
 
-# Adicionar jogador a um cargo
+## Administração
+
+Execute os comandos abaixo dentro de `minecraft-server/`.
+
+| Comando | Função |
+| --- | --- |
+| `./start.sh` | Inicia o servidor em segundo plano |
+| `./stop.sh` | Encerra o servidor com segurança |
+| `./restart.sh` | Reinicia o servidor |
+| `./status.sh` | Exibe o status, recursos e endereço público, quando disponível |
+| `./console.sh` | Acompanha os logs; Ctrl+C sai sem desligar o servidor |
+| `./backup.sh` | Cria um backup manual |
+| `./restore.sh list` | Lista os backups disponíveis |
+| `./restore.sh <arquivo>` | Restaura um backup |
+| `./update.sh` | Exibe informações sobre atualizações |
+
+### Estrutura do projeto
+
+```text
+minecraft-server/
+├── *.sh              # Scripts de administração e recuperação
+├── server.properties # Configurações do servidor
+├── eula.txt          # Aceitação do EULA
+├── .gitignore
+├── mods/             # Mods instalados
+├── config/           # Configurações dos mods
+├── world/            # Mundo e progresso
+├── backups/          # Cópias de segurança
+├── playit/           # Agente de acesso externo
+└── logs/             # Registros do servidor
+```
+
+## Mods incluídos
+
+| Mod | Versão | Função |
+| --- | --- | --- |
+| Fabric API | 0.92.13+1.20.1 | Biblioteca para mods Fabric |
+| Lithium | 0.11.4 | Otimização da lógica do servidor |
+| FerriteCore | 6.0.1 | Redução do consumo de memória |
+| Krypton | 0.2.3 | Otimização de rede |
+| LuckPerms | 5.4.102 | Gerenciamento de permissões |
+
+Mods de gameplay adicionais devem ser instalados manualmente. Recursos como `/home`, `/tpa`, `/spawn`, `/back` e `/rtp` não são garantidos pela instalação base: dependem de mods e permissões adicionais. A integração com Discord não está implementada.
+
+## Desempenho
+
+O servidor utiliza Java 21 com Generational ZGC, voltado à redução das pausas de coleta de lixo.
+
+```text
+-XX:+UseZGC
+-XX:+ZGenerational
+```
+
+Os scripts `start.sh` e `recovery.sh` ajustam o heap da JVM conforme a RAM disponível:
+
+| RAM disponível | Heap inicial | Heap máximo |
+| --- | --- | --- |
+| Acima de 14 GB | 2 GB | 4 GB |
+| Acima de 7 GB até 14 GB | 1536 MB | 3 GB |
+| Até 7 GB | 1 GB | 2 GB |
+
+As demais flags da JVM estão nos scripts de inicialização. O desempenho real depende da carga de jogadores, mods, geração de chunks e recursos da hospedagem.
+
+## Acesso externo
+
+### Playit.gg
+
+O agente [Playit.gg](https://playit.gg/download/linux) permite disponibilizar um endereço público para os jogadores sem abrir portas diretamente.
+
+Execute `./playit-setup.sh` e siga as instruções de configuração. Se for necessário instalar o agente manualmente, coloque o binário em `playit/playit` e execute:
+
+```bash
+chmod +x playit/playit
+./start.sh
+./status.sh
+```
+
+Compartilhe o endereço público exibido pelo agente após a configuração do túnel.
+
+### Hospedagem
+
+O GitHub Codespaces é destinado a testes e desenvolvimento; o encaminhamento público nativo não oferece acesso TCP direto para clientes Minecraft. Para hospedagem contínua, prefira uma VPS ou um servidor dedicado com acesso TCP à porta `25565`. Respeite os termos de uso da plataforma escolhida.
+
+## Cargos e permissões
+
+| Cargo | Prefixo | Acesso |
+| --- | --- | --- |
+| Jogador | `[Jogador]` | Permissões padrão |
+| Moderador | `[Moderador]` | Moderação |
+| Administrador | `[Administrador]` | Administração |
+
+Herança: `administrador → moderador → jogador`.
+
+Comandos do LuckPerms no console do servidor:
+
+```text
 lp user <nome> parent set jogador
 lp user <nome> parent set moderador
 lp user <nome> parent set administrador
-
-# Verificar cargos de um jogador
 lp user <nome> info
 ```
 
-> ⚠️ Moderadores têm comandos de moderação mas **não** têm acesso irrestrito aos arquivos ou ao servidor. Jogadores comuns não têm permissões administrativas.
+As permissões efetivas dependem da configuração dos grupos.
 
-## 💬 Comandos dos Jogadores
+## Backups e recuperação
 
-Os seguintes comandos estão disponíveis para todos os jogadores:
+Os backups automáticos são realizados a cada hora, com retenção das últimas cinco cópias. Incluem mundo, mods, configurações, `eula.txt` e `server.properties`.
 
-| Comando | Descrição |
-|---------|-----------|
-| `/home` | Teletransporta para sua casa |
-| `/sethome <nome>` | Define uma casa (ilimitadas) |
-| `/delhome <nome>` | Remove uma casa |
-| `/homes` | Lista suas casas |
-| `/tpa <jogador>` | Solicita teletransporte para outro jogador |
-| `/tpaccept` | Aceita solicitação de teletransporte |
-| `/tpdeny` | Recusa solicitação de teletransporte |
-| `/spawn` | Teletransporta para o spawn |
-| `/back` | Retorna ao local anterior |
-| `/rtp` | Teletransporte aleatório (Random Teleport) |
-| `/msg <jogador> <mensagem>` | Mensagem privada |
-| `/reply <mensagem>` | Responde a última mensagem privada |
+Para realizar um backup com o servidor desligado:
 
-### Configurações de Teletransporte
-
-- ✅ Casas ilimitadas
-- ⏱️ Espera de 5 segundos para teletransporte
-- ⏱️ Intervalo de 60 segundos entre usos
-- 🚫 Teletransporte cancelado se o jogador se movimentar durante a espera
-- ❌ Sem bloqueios específicos de combate
-
-> 📝 Estes comandos são fornecidos por mods de gameplay que **você deve instalar manualmente** na pasta `mods/`. O servidor vem com mods de otimização e administração apenas.
-
-## 🎮 Mods Instalados
-
-### Mods de Otimização (incluídos)
-
-| Mod | Versão | Função |
-|-----|--------|--------|
-| Lithium | 0.11.4 | Otimização geral de servidor (TPS) |
-| FerriteCore | 6.0.1 | Redução de uso de memória |
-| Krypton | 0.2.3 | Otimização de rede |
-
-### Mods de Administração (incluídos)
-
-| Mod | Versão | Função |
-|-----|--------|--------|
-| Fabric API | 0.92.13+1.20.1 | API necessária para outros mods Fabric |
-| LuckPerms | 5.4.102 | Cargos e permissões |
-
-### Mods para Instalar Manualmente
-
-Coloque seus próprios mods na pasta `mods/`. Não instale mods de gameplay adicionais automaticamente.
-
-### Compatibilidade Verificada
-
-Todos os mods incluídos são compatíveis com **Fabric 1.20.1** e entre si.
-
-⚠️ **Nota**: Alguns mods (Krypton) requerem Java 21. O servidor está configurado para usar Java 21 por padrão. Se você precisar forçar Java 17, remova Krypton da pasta mods/.
-
-## 🌐 Integração com Discord
-
-⚠️ **Limitação**: Nenhum mod de integração com Discord compatível com Fabric 1.20.1 + Fabric Loader 0.20.1 foi encontrado no Modrinth.
-
-Os seguintes mods foram testados e são **incompatíveis**:
-- Discord4Fabric: requer Fabric Loader 0.83.0+
-- Discord-MC-Chat: requer Java 21+ e versões específicas do Minecraft
-
-### Arquivo de Exemplo para Discord
-
-Crie `config/discord-example.conf` com suas credenciais quando um mod compatível estiver disponível:
-
-```hocon
-# Exemplo - NÃO exponha seu token real
-discord {
-    token = "SEU_TOKEN_AQUI"
-    channelId = "ID_DO_CANAL_DE_CHAT"
-    announcementChannelId = "ID_DO_CANAL_DE_ANUNCIOS"
-    enableChatBridge = true
-    enableStartupNotification = true
-    enableShutdownNotification = true
-}
-```
-
-> 🔒 Nunca exponha o token do bot. Use variáveis de ambiente ou arquivos separados não versionados.
-
-## 💾 Backups
-
-### Backups Automáticos
-
-- **Frequência**: A cada hora
-- **Retenção**: Últimos 5 backups
-- **Conteúdo**: Mundo, configurações, mods, eula.txt, server.properties
-
-### Scripts de Backup
-
-```bash
-# Backup manual
-./backup.sh
-
-# Listar backups disponíveis
-./restore.sh list
-
-# Restaurar um backup específico
-./restore.sh backup_20261211_023000.tar.gz
-```
-
-### Consistência do Mundo
-
-Para consistência completa durante backups, pare o servidor antes:
 ```bash
 ./stop.sh
 ./backup.sh
 ./start.sh
 ```
 
-## 🔌 Acesso Externo
+Para restaurar uma cópia, desligue o servidor, liste os backups com `./restore.sh list` e utilize `./restore.sh <arquivo>` antes de iniciá-lo novamente.
 
-## 🔌 Acesso Externo
+## Segurança
 
-### Opção 1: Playit.gg (Recomendado para testes)
+O AuthCore foi removido intencionalmente. Não reinstale o mod nem recrie suas configurações; os scripts de administração removem o JAR caso ele reapareça.
 
-O **Playit.gg** permite expor seu servidor local através de um endereço público, sem necessidade de port forwarding ou IP público.
+> **Atenção:** confirme o valor de `online-mode` em `server.properties`. A documentação anterior apresenta valores conflitantes. Para um servidor público sem mod de autenticação, recomenda-se `online-mode=true`, evitando que jogadores utilizem identidades sem validação oficial.
 
-**Configuração:**
+Nunca versione senhas, tokens ou chaves. Utilize o `.gitignore` e mantenha cópias de segurança fora da hospedagem. O servidor não realiza commits ou pushes automáticos.
 
-```bash
-# 1. Baixe o agente Playit.gg
-./playit-setup.sh
+## Solução de problemas
 
-# 2. Siga as instruções exibidas para baixar o agente manualmente
-# 3. Inicie o servidor (o Playit será iniciado junto)
-./start.sh
-
-# 4. Verifique o endereço público
-./status.sh
-```
-
-**Passos detalhados:**
-
-1. Acesse https://playit.gg/download/linux
-2. Faça login ou crie uma conta gratuita
-3. Baixe o agente Linux (`playit`)
-4. Coloque o arquivo em `minecraft-server/playit/playit`
-5. Torne-o executável: `chmod +x minecraft-server/playit/playit`
-6. Inicie o servidor: `./start.sh` (o Playit será iniciado automaticamente)
-7. O agente exibirá um endereço público (ex: `seu-servidor.playit.gg`)
-8. Compartilhe este endereço com seus jogadores
-
-**Scripts integrados:**
-- `./start.sh` — Inicia o servidor e o agente Playit.gg
-- `./stop.sh` — Para o servidor e o agente Playit.gg
-- `./status.sh` — Verifica o status de ambos e mostra o endereço público
-
-⚠️ **Limitação:** O Playit.gg não oferece download direto de binário via URL. Você deve baixar o agente manualmente através do site.
-
-### Limitações do GitHub Codespaces
-
-GitHub Codespaces **não suporta portas TCP públicas** para Minecraft (porta 25565). As portas públicas do Codespaces são apenas para HTTP. Para que jogadores possam entrar diretamente pelo Minecraft usando um endereço público, você precisa:
-
-1. Usar o **Playit.gg** (túnel que encerra a conexão através da rede do Playit), ou
-2. Migrar para uma **VPS** com IP público
-
-Não tente contornar esses limites com mecanismos artificiais. Respeite os termos de serviço do Codespaces.
-
-### Opção 2: VPS ou Hospedagem Dedicada
-
-Para produção, migre o servidor para uma VPS com IP público e porta TCP aberta (25565).
-
-### Opção 3: Túnel (ngrok, cloudflare, etc.)
-
-Não recomendado para produção. Pode violar os termos de serviço do Codespaces.
-
-### Estrutura Portátil para Migração
-
-Todos os arquivos do servidor estão em `minecraft-server/`. Para migrar para uma VPS:
-
-```bash
-# Compactar
-tar -czf minecraft-server.tar.gz minecraft-server/
-
-# Transferir para a VPS
-scp minecraft-server.tar.gz usuario@vps:/
-
-# Extrair e configurar na VPS
-tar -xzf minecraft-server.tar.gz
-cd minecraft-server
-./start.sh
-```
-
-## 🎨 Identidade Visual
-
-### MOTD (Mensagem do Dia)
-
-```
-✦ CUSCUSDC SURVIVAL ✦
-Survival • Comunidade & Live
-```
-
-Cores utilizadas: dourado, verde, cinza e branco.
-
-### Configuração
-
-Editado em `server.properties`:
-```
-motd=✦ CUSCUSDC SURVIVAL ✦\nSurvival • Comunidade & Live
-```
-
-Mensagens de boas-vindas e avisos administrativos são configuradas em:
-- `config/luckperms/` (mensagens de cargos)
-
-## 🔒 Segurança
-
-| Configuração | Valor |
-|-------------|-------|
-| RCON | Desativado |
-| Whitelist | Desativada |
-| online-mode | false (permite contas offline) |
-| Spawn protection | 0 (sem proteção) |
-| Credenciais expostas | Não |
-| Commits automáticos | Não |
-
-### Boas Práticas
-
-- Altere `eula.txt` apenas após ler e aceitar o EULA da Mojang
-- Não compartilhe o token do bot do Discord
-- Não commite arquivos com senhas ou chaves
-- Use o `.gitignore` fornecido
-- O servidor não aceita commits ou pushes automáticos
-
-## ⚡ Desempenho
-
-### Parâmetros JVM (Java 21, Generational ZGC)
-
-```bash
--Xms2G -Xmx4G
--XX:+UseZGC
--XX:+ZGenerational
--XX:+UnlockExperimentalVMOptions
--XX:+DisableExplicitGC
--XX:+PerfDisableSharedMem
--XX:MaxMetaspaceSize=2G
-```
-
-Alocação dinâmica em `start.sh`/`recovery.sh`:
-- >14 GB RAM: `-Xms2G -Xmx4G`
-- >7 GB RAM: `-Xms1536M -Xmx3G`
-- demais: `-Xms1G -Xmx2G`
-
-
-### Distâncias
-
-| Configuração | Valor |
-|-------------|-------|
-| View-distance | 8 |
-| Simulation-distance | 5 |
-
-### Recursos Detectados
-
-- CPU: 4 cores
-- RAM: 15 GB
-- Configuração otimizada para ~20 TPS
-
-## 📞 Suporte
-
-Para problemas, verifique os logs em `logs/server.log` antes de solicitar suporte.
+Verifique `./status.sh`, `./console.sh` e os registros em `logs/server.log` para diagnosticar falhas de inicialização ou conexão.
 
 ---
 
-**CUSCUSDC Survival** - Survival • Comunidade & Live
+**CUSCUSDC Survival** · Survival • Comunidade & Live
