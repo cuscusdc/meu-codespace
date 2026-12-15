@@ -65,36 +65,11 @@ minecraft-server/
 | `./restore.sh <arquivo>` | Restaura um backup (use `list` para ver disponíveis) |
 | `./update.sh` | Exibe informações sobre atualização de mods |
 
-## 🔐 Autenticação (AuthCore)
+## 🔐 Autenticação
 
-O servidor usa o **AuthCore** para sistema de registro e login.
+O servidor **não utiliza** mod de autenticação/login próprio: a autenticação é feita online pela Mojang (`online-mode=true` em `server.properties`), sem `/register` ou `/login`.
 
-### Comandos de Autenticação
-
-| Comando | Descrição |
-|---------|-----------|
-| `/register <senha>` | Registra uma nova conta |
-| `/login <senha>` | Faz login na conta |
-| `/logout` | Faz logout da conta |
-
-### Recursos de Segurança
-
-- ✅ Senhas armazenadas com hash **Argon2** (seguro)
-- ✅ Proteção contra falsificação de identidade
-- ✅ Bloqueio de movimento, interação e comandos antes da autenticação
-- ✅ Contas administrativas protegidas (Safe Operators / limbo)
-- ✅ Limite de 8 tentativas de login antes de bloqueio
-- ✅ Bloqueio de conta após tentativas falhas
-- ✅ Proteção IP por sessão
-- ✅ Suporte a contas online e offline (incluindo SKlauncher)
-- ✅ `online-mode=false` no server.properties
-
-### Configuração
-
-Edite `config/authcore/settings.conf` para ajustar:
-- Idioma: `language=pt` (português brasileiro já configurado)
-- Regras de senha em `config/authcore/password-rules.conf`
-- Banco de dados: SQLite (arquivo `config/authcore/authCore-db.sqlite`)
+> ⚠️ O mod **AuthCore foi removido intencionalmente**. Não reinstale `mods/authcore.jar` nem recrie `config/authcore/` — os scripts `start.sh`, `recovery.sh` e `update.sh` removem esse jar automaticamente se ele reaparecer.
 
 ## 👥 Cargos e Permissões (LuckPerms)
 
@@ -188,7 +163,6 @@ Os seguintes comandos estão disponíveis para todos os jogadores:
 |-----|--------|--------|
 | Fabric API | 0.92.13+1.20.1 | API necessária para outros mods Fabric |
 | LuckPerms | 5.4.102 | Cargos e permissões |
-| AuthCore | 1.0.2 | Sistema de registro/login seguro |
 
 ### Mods para Instalar Manualmente
 
@@ -198,7 +172,7 @@ Coloque seus próprios mods na pasta `mods/`. Não instale mods de gameplay adic
 
 Todos os mods incluídos são compatíveis com **Fabric 1.20.1** e entre si.
 
-⚠️ **Nota**: Alguns mods (AuthCore, Krypton) requerem Java 21. O servidor está configurado para usar Java 21 por padrão. Se você precisar forçar Java 17, remova AuthCore e Krypton da pasta mods/.
+⚠️ **Nota**: Alguns mods (Krypton) requerem Java 21. O servidor está configurado para usar Java 21 por padrão. Se você precisar forçar Java 17, remova Krypton da pasta mods/.
 
 ## 🌐 Integração com Discord
 
@@ -348,8 +322,7 @@ Editado em `server.properties`:
 motd=✦ CUSCUSDC SURVIVAL ✦\nSurvival • Comunidade & Live
 ```
 
-Mensagens de boas-vindas, autenticação e avisos administrativos são configuradas em:
-- `config/authcore/messages.conf` (mensagens de auth)
+Mensagens de boas-vindas e avisos administrativos são configuradas em:
 - `config/luckperms/` (mensagens de cargos)
 
 ## 🔒 Segurança

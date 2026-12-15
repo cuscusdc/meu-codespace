@@ -22,15 +22,29 @@ config/authcore/authCore-db.sqlite
 # Chave de atestação do AuthCore (sensível)
 config/authcore/attestation.key
 
-# Playit.gg (agente e configuração com token de sessão)
+# Playit.gg (agente, configuração com token de sessão e socket)
 playit/playit
+playit/playitd
 playit/playit.yml
-playit/playit.pid
+playit/playit.yml.example
+playit/playit.toml
+playit/playit.sock
+playit/playitd.pid
 
 # Arquivos de PID e sessão
 server.pid
+backup-watcher.pid
+recovery.pid
 *.pid
 session.lock
+server.fifo
+
+# Marcadores de estado (recuperação)
+.manual_shutdown
+.crash_count
+
+# Mixin output
+.mixin.out/
 
 # Minecraft server gerado
 libraries/

@@ -1,14 +1,15 @@
 #!/bin/bash
 # backup.sh - Cria um backup do mundo e configurações do servidor
 # Mantém os últimos 5 backups automaticamente
+# Garante consistência salvando o mundo antes do backup
 
 SERVER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SERVER_DIR" || exit 1
 
+# Arquivos de PID e caminhos
+SERVER_PID_FILE="$SERVER_DIR/server.pid"
+FIFO_FILE="$SERVER_DIR/server.fifo"
 BACKUP_DIR="$SERVER_DIR/backups"
-WORLD_DIR="$SERVER_DIR/world"
-CONFIG_DIR="$SERVER_DIR/config"
-MODS_DIR="$SERVER_DIR/mods"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 BACKUP_NAME="backup_$TIMESTAMP"
 BACKUP_FILE="$BACKUP_DIR/$BACKUP_NAME.tar.gz"
@@ -17,13 +18,42 @@ mkdir -p "$BACKUP_DIR"
 
 echo "💾 Criando backup: $BACKUP_NAME"
 
-# Verifica se o servidor está rodando para avisar sobre consistência
-if [ -f "$SERVER_DIR/server.pid" ]; then
-    SERVER_PID=$(cat "$SERVER_DIR/server.pid")
-    if kill -0 "$SERVER_PID" 2>/dev/null; then
-        echo "⚠️  Servidor está em execução. O backup inclui arquivos em uso."
-        echo "   Para consistência completa, pare o servidor antes do backup."
+# Função para verificar se um PID está ativo
+is_running() {
+    local pid="$1"
+    [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null
+}
+
+# Função para enviar comando ao Minecraft via FIFO
+mc_command() {
+    local cmd="$1"
+    if [ -p "$FIFO_FILE" ]; then
+        echo "$cmd" > "$FIFO_FILE"
+        return 0
+    else
+        return 1
     fi
+}
+
+# Salva o mundo se o servidor estiver rodando (consistência do backup)
+SERVER_PID=""
+if [ -f "$SERVER_PID_FILE" ]; then
+    SERVER_PID=$(cat "$SERVER_PID_FILE")
+fi
+if [ -z "$SERVER_PID" ] || ! is_running "$SERVER_PID"; then
+    FOUND_PID=$(pgrep -f "fabric-server-launch.jar" 2>/dev/null | head -1)
+    if [ -n "$FOUND_PID" ]; then
+        SERVER_PID="$FOUND_PID"
+    fi
+fi
+
+if [ -n "$SERVER_PID" ] && is_running "$SERVER_PID"; then
+    echo "💾 Salvando o mundo antes do backup (consistência)..."
+    mc_command "save-all"
+    sleep 3
+    echo "   Mundo salvo."
+else
+    echo "⚠️  Servidor não está rodando. Fazendo backup dos arquivos atuais."
 fi
 
 # Cria o backup incluindo mundo, configs, mods e eula
@@ -51,7 +81,7 @@ if [ $? -eq 0 ]; then
     # Mostra backups restantes
     echo "📦 Backups disponíveis:"
     ls -t backup_*.tar.gz 2>/dev/null | head -5 | while read b; do
-        echo "   $b"
+        echo "   $(basename "$b")"
     done
 else
     echo "❌ Falha ao criar backup."

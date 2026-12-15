@@ -27,6 +27,12 @@ echo "💾 Fazendo backup de segurança antes da atualização..."
 "$SERVER_DIR/backup.sh"
 
 echo ""
+# AuthCore removido intencionalmente: servidor usa login online (Mojang).
+if [ -f "$SERVER_DIR/mods/authcore.jar" ]; then
+    echo "⚠️  Removendo mods/authcore.jar (mod de autenticacao removido intencionalmente; nao reinstalar)"
+    rm -f "$SERVER_DIR/mods/authcore.jar"
+    rm -rf "$SERVER_DIR/config/authcore"
+fi
 echo "📋 Mods instalados atualmente:"
 ls -1 "$MODS_DIR"/*.jar 2>/dev/null | while read mod; do
     echo "   $(basename "$mod")"

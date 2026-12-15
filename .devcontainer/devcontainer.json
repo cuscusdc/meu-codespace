@@ -1,0 +1,42 @@
+{
+  "name": "CUSCUSDC Survival - Minecraft Fabric 1.20.1",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": "false",
+      "installGradle": "false"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.makefile-tools",
+        "redhat.vscode-java"
+      ]
+    }
+  },
+  "postStartCommand": "cd /workspaces/meu-codespace/minecraft-server && ./start.sh",
+  "postCreateCommand": "chmod +x /workspaces/meu-codespace/minecraft-server/*.sh",
+  "remoteUser": "codespace",
+  "mounts": [
+    "source=/workspaces/meu-codespace/minecraft-server,target=/workspaces/meu-codespace/minecraft-server,type=bind"
+  ],
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--security-opt",
+    "seccomp=unconfined"
+  ],
+  "portsAttributes": {
+    "25565": {
+      "label": "Minecraft Java Edition",
+      "protocol": "tcp"
+    }
+  },
+  "forwardPorts": [],
+  "hostRequirements": {
+    "cpu": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  }
+}
