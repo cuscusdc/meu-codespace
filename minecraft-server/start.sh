@@ -62,21 +62,12 @@ else
     setsid "$JAVA_CMD" \
         -Xms"$INIT_HEAP" \
         -Xmx"$MAX_HEAP" \
-        -XX:+UseG1GC \
-        -XX:+ParallelRefProcEnabled \
-        -XX:MaxGCPauseMillis=200 \
+        -XX:+UseZGC \
+        -XX:+ZGenerational \
         -XX:+UnlockExperimentalVMOptions \
         -XX:+DisableExplicitGC \
-        -XX:+AlwaysTenure \
-        -XX:TargetSurvivorRatio=90 \
-        -XX:MaxTenuringThreshold=15 \
-        -XX:G1MixedGCCountTarget=8 \
-        -XX:G1MixedGCLiveThresholdPercent=90 \
-        -XX:G1RSetUpdatingPauseTimePercent=5 \
-        -XX:SurvivorRatio=32 \
         -XX:+PerfDisableSharedMem \
         -XX:MaxMetaspaceSize=2G \
-        -XX:+UseStringDeduplication \
         -jar fabric-server-launch.jar nogui \
         < "$FIFO_FILE" \
         >> "$LOG_FILE" 2>&1 &
